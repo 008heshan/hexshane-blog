@@ -146,6 +146,9 @@
 
 #mc-news .mn-tag--release { border-color: rgba(109, 219, 160, .45); background: rgba(109, 219, 160, .12); color: #8ee7b4; }
 #mc-news .mn-tag--snapshot { border-color: rgba(157, 192, 212, .4); background: rgba(157, 192, 212, .1); color: var(--mn-ice-2); }
+/* 预发布 / 候选版：都不是正式版，色调偏暖一档，跟快照区分开但不抢眼 */
+#mc-news .mn-tag--pre { border-color: rgba(224, 186, 116, .45); background: rgba(224, 186, 116, .12); color: #e8c684; }
+#mc-news .mn-tag--rc { border-color: rgba(178, 158, 224, .45); background: rgba(178, 158, 224, .12); color: #c2b3e8; }
 
 /* ---------- 按钮 ---------- */
 #mc-news .mn-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }

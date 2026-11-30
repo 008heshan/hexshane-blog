@@ -1,7 +1,8 @@
 /* ============================================================
    MC 新闻页数据层（mc-news.js）
    ------------------------------------------------------------
-   页面只显示两张卡：**最新正式版** 与 **最新快照**。
+   页面只显示两张卡：**最新正式版** 与 **最新开发版**（快照 / 预发布 / 候选版，
+   取日期最新的那一条 —— 预发布期间快照会停更，只认快照卡片会僵在那里）。
    中文正文不在这里抓 —— 它在构建期由 tools/build-mc-news.js 从
    中文 Minecraft Wiki 抽好、存成 JSON 提交进仓库（作者要求"存下来，
    不要每次打开都去调一次"），页面只在点「展开」时才拉那一份。
@@ -55,17 +56,27 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
   }
 
-  function typeLabel(t) {
-    if (t === 'release') return '正式版'
-    if (t === 'snapshot') return '快照'
-    return esc(t || '')
+  /* 版本号 → 档位。Mojang 接口里 pre-release / rc 的 type 同样是 snapshot，
+     只能从版本号认（26.4-pre-2 / 26.3-rc-3，老版本号还有 -pre1 这种写法）。 */
+  function stageOf(v) {
+    var s = String(v || '')
+    if (/-pre(?:[-\d]|$)/i.test(s)) return 'pre'
+    if (/-rc(?:[-\d]|$)/i.test(s)) return 'rc'
+    return 'snapshot'
   }
 
-  function typeClass(t) {
-    if (t === 'release') return 'mn-tag mn-tag--release'
-    if (t === 'snapshot') return 'mn-tag mn-tag--snapshot'
-    return 'mn-tag'
+  /* 烘焙清单里带 stage 字段；老清单/实时条目没有，就现场按版本号认 */
+  function stageOfItem(item) {
+    if (item && item.stage) return item.stage
+    return item && item.type === 'release' ? 'release' : stageOf(item && item.version)
   }
+
+  var CHIP_LABEL = { release: '正式版', snapshot: '快照', pre: '预发布', rc: '候选版' }
+  var CARD_LABEL = { release: '最新正式版', snapshot: '最新快照', pre: '最新预发布', rc: '最新候选版' }
+
+  function typeLabel(stage) { return CHIP_LABEL[stage] || esc(stage || '') }
+
+  function typeClass(stage) { return 'mn-tag' + (CHIP_LABEL[stage] ? ' mn-tag--' + stage : '') }
 
   /* 版本号 → Wiki 链接。中文条目名形如「Java版26.3」 */
   function wikiLinks(v) {
@@ -75,12 +86,11 @@
     }
   }
 
-  /* 实时清单里挑"最新正式版"和"最新快照"（pre-release / rc 不算快照那一档） */
+  /* 实时清单里挑"最新正式版"和"最新开发版"（快照 / 预发布 / 候选版一起比日期） */
   function pickLatest(entries) {
     var releases = entries.filter(function (e) { return e.type === 'release' })
-    var snaps = entries.filter(function (e) {
-      return e.type === 'snapshot' && !/-(?:pre|rc)(?:-|$)/i.test(e.version)
-    })
+    var snaps = entries.filter(function (e) { return e.type === 'snapshot' })
+      .sort(function (a, b) { return new Date(b.date) - new Date(a.date) })
     return { release: releases[0] || entries[0] || null, snapshot: snaps[0] || null }
   }
 
@@ -104,7 +114,8 @@
     var lead = flat((item.wiki && item.wiki.introLead) || '')
     var fallback = flat(item.shortText)
     var text = lead || fallback
-    var label = kind === 'release' ? '最新正式版' : '最新快照'
+    var stage = stageOfItem(item)
+    var label = CARD_LABEL[stage] || '最新快照'
     var fetched = item.wiki && item.wiki.fetchedAt ? item.wiki.fetchedAt : ''
     var rev = item.wiki && item.wiki.revid ? 'rev ' + item.wiki.revid : ''
     var expandLabel = fixOnly ? '展开修复清单' : '展开完整更新内容'
@@ -117,7 +128,7 @@
         '<div class="mn-card__kind">' + label + '</div>' +
         '<div class="mn-card__head">' +
           '<span class="mn-card__ver">' + esc(item.version) + '</span>' +
-          '<span class="' + typeClass(item.type) + '">' + typeLabel(item.type) + '</span>' +
+          '<span class="' + typeClass(stage) + '">' + typeLabel(stage) + '</span>' +
           '<span class="mn-card__date">' + zhDate(item.date) + '</span>' +
         '</div>' +
         (item.image && item.image.file
@@ -159,17 +170,27 @@
       if (baked.snapshot) items.push({ item: baked.snapshot, kind: 'snapshot' })
     }
 
-    /* 实时清单里有更新版本 → 补一张卡，并标注正文还没跟上 */
+    /* 实时清单里有更新版本 → 顶掉对应那张卡（页面始终只有两张），并标注正文还没跟上。
+       以前是新版本再补一张，预发布版一出现就会变成三张：旧快照 + 预发布，很乱。 */
     if (live) {
       var have = {}
       items.forEach(function (x) { have[x.item.version] = 1 })
+
+      function swapIn(kind, e) {
+        var card = { item: liveItem(e), kind: kind }
+        var at = -1
+        items.forEach(function (x, i) { if (x.kind === kind) at = i })
+        if (at >= 0) items[at] = card
+        else items.push(card)
+      }
+
       if (live.release && !have[live.release.version]) {
         state.stale = live.release.version
-        items.unshift({ item: liveItem(live.release), kind: 'release' })
+        swapIn('release', live.release)
       }
       if (live.snapshot && !have[live.snapshot.version]) {
         state.stale = state.stale || live.snapshot.version
-        items.push({ item: liveItem(live.snapshot), kind: 'snapshot' })
+        swapIn('snapshot', live.snapshot)
       }
     }
 
@@ -190,7 +211,7 @@
   function liveItem(e) {
     var links = wikiLinks(e.version)
     return {
-      version: e.version, type: e.type, date: e.date, title: e.title,
+      version: e.version, type: e.type, stage: e.type === 'release' ? 'release' : stageOf(e.version), date: e.date, title: e.title,
       shortText: e.shortText, contentPath: e.contentPath,
       image: null,
       wiki: { has: false, file: null, introLead: '' },
@@ -208,14 +229,14 @@
     })
     var parts = []
     if (rel) parts.push('最新正式版 <b>' + esc(rel.version) + '</b> · ' + zhDate(rel.date))
-    if (snap) parts.push('最新快照 <b>' + esc(snap.version) + '</b> · ' + zhDate(snap.date))
+    if (snap) parts.push((CARD_LABEL[stageOfItem(snap)] || '最新快照') + ' <b>' + esc(snap.version) + '</b> · ' + zhDate(snap.date))
     var src = state.baked
       ? '正文：中文 Minecraft Wiki（构建时烘焍' + (state.baked.baked ? '，' + esc(state.baked.baked) : '') + '）'
       : '正文：Mojang 官方说明（实时）'
     var warn = ''
     if (state.stale) {
       warn = '<br>⚠ 检测到 <b>' + esc(state.stale) + '</b> 是本页烘焍之后才发布的 —— 已经先显示出来了，' +
-        '它的中文说明要等下一次自动烘焍（每天检查一次）。'
+        '它的中文说明要等下一次自动烘焍（每小时检查一次）。'
     }
     status(parts.join(' · ') + '<br>' + src + warn, !!state.stale)
   }

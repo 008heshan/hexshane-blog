@@ -80,16 +80,28 @@ async function fetchJson(url, tries = 3) {
 
 /* ---------- 1. Mojang：拿版本清单 ---------- */
 
+/* 开发版分三档，页面据此换措辞。接口里 pre-release / rc 的 type 同样是 snapshot，
+   只能从版本号认（26.4-pre-2 / 26.3-rc-3；老版本号也有写成 -pre1 的）。 */
+function stageOf(version, type) {
+  if (type === 'release') return 'release'
+  const v = String(version || '')
+  if (/-pre(?:[-\d]|$)/i.test(v)) return 'pre'
+  if (/-rc(?:[-\d]|$)/i.test(v)) return 'rc'
+  return 'snapshot'
+}
+
 async function fetchMojang() {
   const data = await fetchJson(MOJANG_LIST)
   const entries = (data.entries || []).filter((e) => e && e.version && e.id)
   if (!entries.length) throw new Error('Mojang 接口没返回条目')
-  // 已经是时间倒序；取"最新正式版"和"最新快照"。
-  // 注意：接口里 pre-release / rc 的 type 也叫 snapshot，页面只要真正的快照，
-  // 所以把带 -pre- / -rc- 的排除掉（作者要的就是"最新快照"这一档）。
   const releases = entries.filter((e) => e.type === 'release')
-  const snapshots = entries.filter((e) => e.type === 'snapshot' && !/-(?:pre|rc)(?:-|$)/i.test(e.version))
-  return { releases, snapshots }
+  /* 最新开发版 = 快照 / 预发布 / 候选版里日期最新的那一条。
+     以前这里把 -pre- / -rc- 排掉，只认真正的 -snapshot-，结果一到发布周期末尾
+     快照停更、卡片就卡在最后一个快照上十几天（26.4-pre-2 就是这样被漏掉的）。 */
+  const devs = entries
+    .filter((e) => e.type === 'snapshot')
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+  return { releases, devs }
 }
 
 /* ---------- 2. 中文 Wiki：抓 + 解析 + 落盘 ---------- */
@@ -257,6 +269,9 @@ function toItem(e, rec, img) {
   return {
     version: e.version,
     type: e.type,
+    /* stage 是给人看的档位（release / snapshot / pre / rc），页面据此决定
+       卡片上写"最新快照"还是"最新预发布"。type 保留 Mojang 原值不动。 */
+    stage: stageOf(e.version, e.type),
     date: e.date,
     title: e.title || '',
     shortText: e.shortText || '',
@@ -297,32 +312,32 @@ async function main() {
   if (prev) for (const it of [prev.latest, prev.snapshot]) if (it) prevByVersion[it.version] = it
 
   // Mojang 清单（离线时用上一次的版本号，只重烘正文）
-  let releases, snapshots, mojangOk = true
+  let releases, devs, mojangOk = true
   if (OFFLINE) {
     mojangOk = false
     if (!prev || !prev.latest) throw new Error('没有 latest.json 可以当版本清单，离线模式跑不了')
     releases = [prev.latest]
-    snapshots = prev.snapshot ? [prev.snapshot] : []
+    devs = prev.snapshot ? [prev.snapshot] : []
     log('离线模式：沿用上次的版本号 ' + [prev.latest.version, prev.snapshot && prev.snapshot.version].filter(Boolean).join(' / '))
   } else {
     try {
       const m = await fetchMojang()
       releases = m.releases
-      snapshots = m.snapshots
+      devs = m.devs
     } catch (e) {
       if (!prev || !prev.latest) throw e
       log('⚠ Mojang 接口取不到（' + e.message + '），沿用上次的版本号，只重烘正文')
       mojangOk = false
       releases = [prev.latest]
-      snapshots = prev.snapshot ? [prev.snapshot] : []
+      devs = prev.snapshot ? [prev.snapshot] : []
     }
   }
 
   const latest = releases[0]
-  const snapshot = snapshots[0]
+  const dev = devs[0]
   if (!latest) throw new Error('没有正式版条目')
 
-  const targets = [latest, snapshot].filter(Boolean)
+  const targets = [latest, dev].filter(Boolean)
   /* 还要顺带把"上一轮是当前版本、这一轮已经不是"的那一版也刷一遍中文正文：
      它每 2~4 周才变一次，刷到的机会只有它被顶上来的那一两轮，错过了就得等下次。
      反正也是按版本单独落文件，多一份不占首页带宽。 */
@@ -365,14 +380,16 @@ async function main() {
     source: MOJANG_LIST,
     wikiSource: ZH_API,
     latest: toItem(latest, wikiByVersion[latest.version], images[latest.version]),
-    snapshot: snapshot ? toItem(snapshot, wikiByVersion[snapshot.version], images[snapshot.version]) : null
+    // 键名沿用 snapshot：它是"最新开发版"那张卡（可能是快照 / 预发布 / 候选版），
+    // 改键名会连带页面旧缓存和 CI 校验一起改，不值当。
+    snapshot: dev ? toItem(dev, wikiByVersion[dev.version], images[dev.version]) : null
   }
 
   // 版本号变了也算变化
   if (!prev || !prev.latest || prev.latest.version !== out.latest.version) changed = true
-  const prevSnap = prev && prev.snapshot ? prev.snapshot.version : null
-  const nextSnap = out.snapshot ? out.snapshot.version : null
-  if (prevSnap !== nextSnap) changed = true
+  const prevDev = prev && prev.snapshot ? prev.snapshot.version : null
+  const nextDev = out.snapshot ? out.snapshot.version : null
+  if (prevDev !== nextDev) changed = true
 
   fs.mkdirSync(OUT_DIR, { recursive: true })
 
@@ -394,6 +411,7 @@ async function main() {
   }
   const same = prev && JSON.stringify(strippable(prev)) === JSON.stringify(strippable(out))
 
+  const stageName = (item) => (item && item.stage === 'pre' ? '预发布' : item && item.stage === 'rc' ? '候选版' : '快照')
   const describe = (item) => {
     if (!item) return '无快照'
     const rec = wikiByVersion[item.version]
@@ -403,14 +421,14 @@ async function main() {
   if (same && !FORCE) {
     log('实质内容没有变化，latest.json 保持原样（' + (Date.now() - started) + 'ms）')
     log('  最新正式版 ' + out.latest.version + ' · ' + describe(out.latest))
-    if (out.snapshot) log('  最新快照   ' + out.snapshot.version + ' · ' + describe(out.snapshot))
+    if (out.snapshot) log('  最新' + stageName(out.snapshot) + ' ' + out.snapshot.version + ' · ' + describe(out.snapshot))
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'changed=false\n')
     return
   }
   fs.writeFileSync(OUT_FILE, text, 'utf8')
   log('已写入 ' + path.relative(ROOT, OUT_FILE) + '（' + text.length + ' 字符，' + (Date.now() - started) + 'ms）')
   log('  最新正式版 ' + out.latest.version + '（' + out.latest.date.slice(0, 10) + '）· ' + describe(out.latest))
-  if (out.snapshot) log('  最新快照   ' + out.snapshot.version + '（' + out.snapshot.date.slice(0, 10) + '）· ' + describe(out.snapshot))
+  if (out.snapshot) log('  最新' + stageName(out.snapshot) + ' ' + out.snapshot.version + '（' + out.snapshot.date.slice(0, 10) + '）· ' + describe(out.snapshot))
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'changed=' + (changed ? 'true' : 'false') + '\n')
 }
 

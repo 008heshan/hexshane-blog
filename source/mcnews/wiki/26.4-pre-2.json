@@ -1,0 +1,65 @@
+{
+ "version": "26.4-pre-2",
+ "title": "Java版26.4-pre-2",
+ "revid": 1545931,
+ "fetchedAt": "2026-11-30",
+ "license": "CC BY-NC-SA 4.0 · 中文 Minecraft Wiki",
+ "licenseUrl": "https://zh.minecraft.wiki/w/Minecraft_Wiki:著作权",
+ "page": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4-pre-2",
+ "intro": "26.4-pre-2 是 Java版26.4 的第2个预发布版，发布于2026年11月27日，修复了一些漏洞。",
+ "fixOnly": false,
+ "sections": [
+  {
+   "title": "新内容",
+   "items": [
+    {
+     "text": "常规",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "标签",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了 #wall_side_shape_override 方块标签：所有应使用其边界箱而非碰撞箱来决定墙侧面外观的方块。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "更改",
+   "items": [
+    {
+     "text": "常规",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "数据包",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "将数据包版本号更改为 128.2 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

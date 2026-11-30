@@ -9,7 +9,7 @@ comments: false
   <section class="mn-hero">
     <span class="mn-hero__kind">Minecraft: Java Edition</span>
     <h1 class="mn-hero__title">版本动态</h1>
-    <p class="mn-hero__sub">只看两个版本：<b>最新正式版</b> 和 <b>最新快照</b>。更新内容整理自中文 Minecraft Wiki，构建时就存进站点，打开页面不用再等它去拉取。</p>
+    <p class="mn-hero__sub">只看两个版本：<b>最新正式版</b> 和 <b>最新开发版</b>（快照 / 预发布 / 候选版里最新的那个）。更新内容整理自中文 Minecraft Wiki，构建时就存进站点，打开页面不用再等它去拉取。</p>
     <div class="mn-status" id="mn-status">正在取版本数据…</div>
   </section>
 

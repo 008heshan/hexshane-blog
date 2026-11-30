@@ -1,12 +1,13 @@
 {
  "baked": "2026-11-30",
- "bakedAt": "2026-11-30T10:10:27.609Z",
+ "bakedAt": "2026-11-30T10:57:56.442Z",
  "mojangOk": true,
  "source": "https://launchercontent.mojang.com/v2/javaPatchNotes.json",
  "wikiSource": "https://zh.minecraft.wiki/api.php",
  "latest": {
   "version": "26.3",
   "type": "release",
+  "stage": "release",
   "date": "2026-09-15T11:23:02.000Z",
   "title": "Minecraft: Java Edition 26.3",
   "shortText": "Wilderness Bound is out now in Minecraft Java Edition! Pack your supplies and set off on an expedition into the dappled forest where the trails end and adventure begins. Seek out abandoned camps, build outposts among the poplar trees, sleep under the stars",
@@ -31,29 +32,30 @@
   }
  },
  "snapshot": {
-  "version": "26.4-snapshot-10",
+  "version": "26.4-pre-2",
   "type": "snapshot",
-  "date": "2026-11-17T16:02:02.000Z",
-  "title": "Minecraft 26.4 Snapshot 10",
-  "shortText": "We have now released 26.4 Snapshot 10, fixing a crash in the Multiplayer screen.",
-  "contentPath": "javaPatchNotes/ab4c469ad1328c1949d845ba7c0d0022f7929483988dc89b683b51fbe5e8b341.json",
+  "stage": "pre",
+  "date": "2026-11-27T10:00:38.000Z",
+  "title": "Minecraft 26.4 Pre-Release 2",
+  "shortText": "It's Friday! To celebrate the weekend, we're releasing the second pre-release for 26.4: Deep Freeze! This time around, we've been busy fixing bugs, with a new data pack tag added for good measure. We're now one step closer to release!\r\n\r\nHappy weekend mining!",
+  "contentPath": "javaPatchNotes/26-4-pre-release-2.json",
   "image": {
-   "file": "img/26.4-snapshot-10.jpg",
-   "url": "https://launchercontent.mojang.com/v2/images/26.4snapshot10540x540.jpg",
-   "title": "26.4-snapshot-10 540x540.jpg",
-   "bytes": 75689
+   "file": "img/26.4-pre-2.jpg",
+   "url": "https://launchercontent.mojang.com/v2/images/26.4pre2540x540.jpg",
+   "title": "26.4-pre-2 540x540.jpg",
+   "bytes": 55732
   },
   "wiki": {
    "has": true,
-   "file": "wiki/26.4-snapshot-10.json",
-   "revid": 1543938,
+   "file": "wiki/26.4-pre-2.json",
+   "revid": 1545931,
    "fetchedAt": "2026-11-30",
-   "fixOnly": true,
-   "introLead": "26.4-snapshot-10 是 Java版26.4 的第10个，也是最后一个快照，发布于2026年11月17日，修复了一个崩溃漏洞。"
+   "fixOnly": false,
+   "introLead": "26.4-pre-2 是 Java版26.4 的第2个预发布版，发布于2026年11月27日，修复了一些漏洞。"
   },
   "links": {
-   "en": "https://minecraft.wiki/w/Java_Edition_26.4-snapshot-10",
-   "zh": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4-snapshot-10"
+   "en": "https://minecraft.wiki/w/Java_Edition_26.4-pre-2",
+   "zh": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4-pre-2"
   }
  }
 }
