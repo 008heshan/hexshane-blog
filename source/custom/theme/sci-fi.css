@@ -813,6 +813,63 @@ html body .next-post .label {
   color: var(--sf-muted) !important;
 }
 
+/* 标签 / 分类总览页（/tags/、/categories/）
+   主题默认给每个标签随机配一个背景色，在这套冷色调里会很跳；这里压成同一套
+   玻璃胶囊，只保留主题按词频算出来的字号差异。 */
+html body #page .tag-cloud-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 12px;
+  padding: 8px 0 10px;
+}
+
+html body #page .tag-cloud-list a {
+  margin: 0;
+  padding: 6px 18px;
+  border: 1px solid var(--sf-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06) !important;
+  color: var(--sf-ice-2) !important;
+  font-family: var(--sf-mono) !important;
+  letter-spacing: .04em;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+html body #page .tag-cloud-list a:hover {
+  background: var(--sf-ice) !important;
+  border-color: var(--sf-ice);
+  color: #051018 !important;
+  transform: none;
+}
+
+/* 分类总览：把主题默认的下拉树收成一行行玻璃条，计数用等宽字体贴右 */
+html body #page .category-lists .category-list > li > a,
+html body #page .category-lists .category-list .category-list-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #c2d0da !important;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+html body #page .category-lists .category-list > li > a:hover,
+html body #page .category-lists .category-list .category-list-link:hover {
+  background: rgba(255, 255, 255, .05);
+  border-color: var(--sf-line);
+  color: var(--sf-ice-2) !important;
+}
+
+html body #page .category-lists .category-list-count {
+  font-family: var(--sf-mono) !important;
+  font-size: .86em;
+  color: var(--sf-muted) !important;
+}
+
 /* ---------------------------------------------------------------
    10. 页脚 / 右侧按钮 / 滚动条 / 搜索
    --------------------------------------------------------------- */
