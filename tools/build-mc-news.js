@@ -44,8 +44,14 @@ const ZH_WIKI = (v) => 'https://zh.minecraft.wiki/w/' + encodeURIComponent('Java
    "Cannot convert argument to a ByteString"，整个脚本第一步就挂） */
 const UA = 'hexshane-blog-build/1.0 (+https://hexshane.top/mcnews/)'
 
+/* 正文优先取「新内容 / 更改」两节（正式版与功能型快照的内容都在这里）。
+   纯修 bug 的快照（例如 26.4-snapshot-10）条目结构里**根本没有这两节**，
+   只有「修复」—— 那才是它的实际更新内容，所以作为兜底再抓一次。
+   正式版不兜底修复节：26.3 的修复有 700+ 条，搬上来会把页面撑爆。 */
 const KEEP_SECTIONS = ['新内容', '更改']
-const STOP_SECTIONS = ['修复', '漏洞修复', '视频', '影片', '参考', '参考文献', '导航', '注释', '画廊', '历史', '另见', '外部链接']
+const KEEP_SECTIONS_FALLBACK = ['新内容', '更改', '修复']
+const STOP_SECTIONS = ['漏洞修复', '视频', '影片', '参考', '参考文献', '导航', '注释', '画廊', '历史', '另见', '外部链接']
+const STOP_SECTIONS_FALLBACK = ['视频', '影片', '参考', '参考文献', '导航', '注释', '画廊', '历史', '另见', '外部链接']
 
 const argv = process.argv.slice(2)
 const FORCE = argv.includes('--force')
@@ -102,7 +108,9 @@ function wikiFile(version) {
 function readCache(version) {
   try {
     const j = JSON.parse(fs.readFileSync(wikiFile(version), 'utf8'))
-    if (j && j.version && (j.intro || (j.sections && j.sections.length))) return j
+    // 只认"真的有正文"的缓存。只有 intro、没有 sections 的空壳不算 ——
+    // 否则一旦落过空壳，Wiki 后来补了「新内容/更改」也永远重抓不到。
+    if (j && j.version && j.sections && j.sections.length) return j
   } catch (e) { /* 没缓存 */ }
   return null
 }
@@ -122,7 +130,17 @@ async function fetchWikiArticle(version) {
   )
   if (!p.parse || !p.parse.text) return { missing: true, title }
   const html = p.parse.text['*'] || ''
-  const article = wiki.extractArticle(html, KEEP_SECTIONS, STOP_SECTIONS)
+  /* 一次请求、两套规则：先用「新内容/更改」解析，为空再兜底「修复」。
+     HTML 已经在内存里，兜底不额外发请求。 */
+  let article = wiki.extractArticle(html, KEEP_SECTIONS, STOP_SECTIONS)
+  let usedFallback = false
+  if (!article.sections.length) {
+    const fb = wiki.extractArticle(html, KEEP_SECTIONS_FALLBACK, STOP_SECTIONS_FALLBACK)
+    if (fb.sections.length) {
+      article = fb
+      usedFallback = true
+    }
+  }
   return {
     title,
     // revid 在 parse 结果里的位置不固定：新版 MediaWiki 放在 parse.revid，
@@ -133,6 +151,8 @@ async function fetchWikiArticle(version) {
     licenseUrl: 'https://zh.minecraft.wiki/w/Minecraft_Wiki:著作权',
     page: ZH_WIKI(version),
     intro: article.intro,
+    // 兜底模式只保留了「修复」节时标出来，页面据此说明"这版是修复型"
+    fixOnly: usedFallback && article.sections.every((s) => s.title === '修复'),
     sections: article.sections
   }
 }
@@ -157,9 +177,17 @@ async function ensureWiki(version) {
     return null
   }
   const rec = { version, ...article }
+  /* 没有正文就**不落盘**：写个空壳进仓库只会变成"永远命中的坏缓存"，
+     而且 fetchedAt 每轮都在变，会刷出无意义的提交。
+     不写盘 → 下次还会重抓 → Wiki 补上内容后自动生效。 */
+  if (!rec.sections || !rec.sections.length) {
+    log('· ' + version + '：中文 Wiki 条目里没有「新内容/更改」，也没有可用的「修复」—— 这版先用 Mojang 英文摘要')
+    return null
+  }
   fs.mkdirSync(WIKI_OUT_DIR, { recursive: true })
   fs.writeFileSync(wikiFile(version), JSON.stringify(rec, null, 1) + '\n', 'utf8')
-  debug('已抓取 ' + version + ' → ' + path.relative(ROOT, wikiFile(version)) + '（' + JSON.stringify(rec).length + ' 字符）')
+  const kind = rec.fixOnly ? '（修复型快照，正文取自「修复」节）' : ''
+  debug('已抓取 ' + version + kind + ' → ' + path.relative(ROOT, wikiFile(version)) + '（' + JSON.stringify(rec).length + ' 字符）')
   return rec
 }
 
@@ -235,10 +263,15 @@ function toItem(e, rec, img) {
     contentPath: e.contentPath || '',
     image: img || null,
     wiki: {
-      has: !!(rec && (rec.intro || (rec.sections && rec.sections.length))),
-      file: rec ? WIKI_DIR + '/' + e.version + '.json' : null,
+      /* has = "有可展开的正文"。注意不能用 intro 判：修复型快照有中文首段、
+         但（在没有「修复」节可兜底时）没有正文文件，点展开会 404。
+         首段单独由 introLead 提供，两者互不绑定。 */
+      has: !!(rec && rec.sections && rec.sections.length),
+      file: rec && rec.sections && rec.sections.length ? WIKI_DIR + '/' + e.version + '.json' : null,
       revid: (rec && rec.revid) || null,
       fetchedAt: (rec && rec.fetchedAt) || null,
+      // 这一版的正文是从「修复」节兜底来的（纯 bugfix 快照），页面上换个说法
+      fixOnly: !!(rec && rec.fixOnly),
       // 卡片上先显示首段（截到约 160 字，按句号收尾），点展开再看全文
       introLead: leadSentence(intro, 160)
     },

@@ -1,0 +1,32 @@
+{
+ "version": "26.4-snapshot-10",
+ "title": "Java版26.4-snapshot-10",
+ "revid": 1543938,
+ "fetchedAt": "2026-11-30",
+ "license": "CC BY-NC-SA 4.0 · 中文 Minecraft Wiki",
+ "licenseUrl": "https://zh.minecraft.wiki/w/Minecraft_Wiki:著作权",
+ "page": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4-snapshot-10",
+ "intro": "26.4-snapshot-10 是 Java版26.4 的第10个，也是最后一个快照，发布于2026年11月17日，修复了一个崩溃漏洞。",
+ "fixOnly": true,
+ "sections": [
+  {
+   "title": "修复",
+   "items": [
+    {
+     "text": "修复了1个漏洞",
+     "lead": true,
+     "sub": [],
+     "children": []
+    },
+    {
+     "text": "上个开发版本的漏洞",
+     "lead": true,
+     "sub": [
+      "MC-313265 — 在多人游戏界面上下滑动会导致游戏崩溃。"
+     ],
+     "children": []
+    }
+   ]
+  }
+ ]
+}

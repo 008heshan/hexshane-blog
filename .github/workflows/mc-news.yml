@@ -52,20 +52,29 @@ jobs:
             node tools/build-mc-news.js
           fi
 
-      - name: 校验产物（结构不对就别提交）
+      - name: 校验产物（只有真结构错误才失败）
         run: |
           node -e "
           const fs=require('fs');
           const j=JSON.parse(fs.readFileSync('source/mcnews/latest.json','utf8'));
           if(!j.latest||!j.latest.version) throw new Error('latest.json 缺 latest');
+          if(!j.latest.type||!j.latest.date) throw new Error('latest 缺 type/date');
+          // 只有 j.wiki.has 时才要求正文文件存在且有 sections。
+          // 注意：以前这里对 has 的项一律要求 sections 非空，结果纯 bugfix 的快照
+          // （Wiki 条目只有「修复」节，例如 26.4-snapshot-10）把整个定时任务卡死，
+          // 数据一个月都没更新。'没有中文正文'是合法状态，不算失败。
+          let withText=0, without=[];
           for (const k of ['latest','snapshot']) {
             const it=j[k]; if(!it) continue;
-            if(!it.wiki||!it.wiki.has) continue;
+            if(!it.wiki||!it.wiki.has){ without.push(k+':'+it.version); continue; }
             const p='source/mcnews/'+it.wiki.file;
+            if(!fs.existsSync(p)) throw new Error('声明有正文但文件不存在：'+p);
             const w=JSON.parse(fs.readFileSync(p,'utf8'));
             if(!w.sections||!w.sections.length) throw new Error(p+' 没有 sections');
-            console.log(k, it.version, '正文', JSON.stringify(w.sections).length, '字符');
+            withText++;
+            console.log(k, it.version, '正文', JSON.stringify(w.sections).length, '字符', w.fixOnly?'（修复型）':'');
           }
+          console.log('有中文正文的卡片:', withText, '| 用英文摘要的:', without.join(', ')||'无');
           console.log('校验通过');
           "
 

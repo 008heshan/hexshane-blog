@@ -98,12 +98,17 @@
   function cardHtml(item, kind) {
     var w = item.links ? { en: item.links.en, zh: item.links.zh } : wikiLinks(item.version)
     var hasWiki = !!(item.wiki && item.wiki.has)
-    var lead = hasWiki ? flat(item.wiki.introLead) : ''
+    var fixOnly = !!(item.wiki && item.wiki.fixOnly)
+    /* 中文首段和"可展开的正文"是两件事：修复型快照有中文首段，
+       但正文（在没有「修复」节可兜底时）可能没有。所以首段单独取值。 */
+    var lead = flat((item.wiki && item.wiki.introLead) || '')
     var fallback = flat(item.shortText)
     var text = lead || fallback
     var label = kind === 'release' ? '最新正式版' : '最新快照'
-    var fetched = hasWiki && item.wiki.fetchedAt ? item.wiki.fetchedAt : ''
-    var rev = hasWiki && item.wiki.revid ? 'rev ' + item.wiki.revid : ''
+    var fetched = item.wiki && item.wiki.fetchedAt ? item.wiki.fetchedAt : ''
+    var rev = item.wiki && item.wiki.revid ? 'rev ' + item.wiki.revid : ''
+    var expandLabel = fixOnly ? '展开修复清单' : '展开完整更新内容'
+    var noTextLabel = '展开（暂无中文正文）'
 
     return '' +
       '<article class="mn-card" data-version="' + esc(item.version) + '" data-file="' + esc(hasWiki ? item.wiki.file : '') + '">' +
@@ -126,13 +131,16 @@
         (!lead && fallback
           ? '<p class="mn-card__note">（上面这句来自 Mojang 官方说明的英文摘要 —— 中文 Wiki 的条目还没建好 / 还没翻译）</p>'
           : '') +
-        (hasWiki && (fetched || rev)
+        (fixOnly
+          ? '<p class="mn-card__note">（这一版是纯漏洞修复，Wiki 条目里没有「新内容 / 更改」，展开看到的是修复清单）</p>'
+          : '') +
+        ((fetched || rev)
           ? '<p class="mn-card__meta">正文整理自中文 Minecraft Wiki' + (fetched ? ' · 抓取于 ' + esc(fetched) : '') + (rev ? ' · ' + esc(rev) : '') + '</p>'
           : '') +
         '<div class="mn-actions">' +
           (hasWiki
-            ? '<button class="mn-btn" data-expand>展开完整更新内容</button>'
-            : '<button class="mn-btn" data-expand data-fallback="1">展开（中文条目还没有）</button>') +
+            ? '<button class="mn-btn" data-expand>' + expandLabel + '</button>'
+            : '<button class="mn-btn" data-expand data-fallback="1">' + noTextLabel + '</button>') +
           '<a class="mn-btn" href="' + w.zh + '" target="_blank" rel="noopener">中文 Wiki</a>' +
           '<a class="mn-btn" href="' + w.en + '" target="_blank" rel="noopener">MC Wiki（英）</a>' +
         '</div>' +
@@ -221,11 +229,14 @@
       var box = card.querySelector('.mn-body')
       var ver = card.getAttribute('data-version')
       var file = card.getAttribute('data-file')
+      /* 收起时把按钮文案还原成**它原来那个**（修复型是"展开修复清单"，
+         没有正文的是"展开（暂无中文正文）"）。不要用三元猜，直接把初始文案存下来。 */
+      var restoreLabel = btn.textContent
 
       btn.addEventListener('click', function () {
         if (!box.hidden) {
           box.hidden = true
-          btn.textContent = btn.dataset.fallback === '1' ? '展开（中文条目还没有）' : '展开完整更新内容'
+          btn.textContent = restoreLabel
           return
         }
         if (box.dataset.loaded) {
@@ -238,7 +249,7 @@
         loadWiki(ver, file)
           .then(function (payload) {
             if (!payload || !payload.sections || !payload.sections.length) {
-              box.innerHTML = '<p class="mn-empty">中文 Wiki 的「Java版' + esc(ver) + '」条目现在还没有「新内容 / 更改」小节（可能是刚发布的快照，条目还在写）。想看最新内容可以点上面的中文 Wiki 链接。</p>'
+              box.innerHTML = '<p class="mn-empty">中文 Wiki 的「Java版' + esc(ver) + '」条目里暂时没有可用的更新内容小节（刚发布的快照常常如此）。想看最新内容可以点上面的中文 Wiki 链接。</p>'
             } else {
               box.innerHTML = '<div class="mn-doc">' + renderDoc(payload) + '</div>' +
                 '<p class="mn-credit">正文整理自 <a href="' + esc(payload.page || wikiLinks(ver).zh) + '" target="_blank" rel="noopener">中文 Minecraft Wiki</a>' +

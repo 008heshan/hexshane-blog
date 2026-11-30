@@ -155,7 +155,34 @@ function parseList(html, start, end) {
   return items
 }
 
-/* 解析一个节的内容：<p> 里的粗体当"小标题"，其后紧跟的列表是它的条目 */
+/* 解析 <dl>/<dt>/<dd>：Wiki 的「修复」节就是这种结构
+     <dl><dt>修复了1个漏洞</dt>
+         <dt>上个开发版本的漏洞</dt>
+         <dd>MC-313265 — 在多人游戏界面上下滑动会导致游戏崩溃。</dd></dl>
+   dt 当小标题、dd 当它的条目正文（跟在 dt 后面的 dd 都归它）。 */
+function parseDl(html) {
+  const items = []
+  const re = /<(dt|dd)\b[^>]*>([\s\S]*?)<\/\1>/gi
+  let m
+  let cur = null
+  while ((m = re.exec(html))) {
+    const t = textOf(m[2])
+    if (!t) continue
+    if (m[1].toLowerCase() === 'dt') {
+      cur = { text: t, lead: true, sub: [], children: [] }
+      items.push(cur)
+    } else if (cur) {
+      cur.sub.push(t)
+    } else {
+      // 没有前置 dt 的裸 dd：单独成条
+      items.push({ text: t, lead: false, sub: [], children: [] })
+    }
+  }
+  return items
+}
+
+/* 解析一个节的内容：<p> 里的粗体当"小标题"，其后紧跟的列表是它的条目；
+   「修复」节那种 <dl>/<dt>/<dd> 也一并支持。 */
 function parseSection(html) {
   const items = []
   const pRe = /<p\b[^>]*>([\s\S]*?)<\/p>/gi
@@ -180,13 +207,13 @@ function parseSection(html) {
       else if (pendingLead) pendingLead.sub.push(t)
       else items.push({ text: t, lead: false, sub: [], children: [] })
     } else {
+      const raw = c.html
       // 裸的列表（或紧跟小标题的列表）
       const re = /<(ul|ol)\b[^>]*>/gi
       let lm
-      let last = 0
-      while ((lm = re.exec(c.html))) {
-        const lEnd = matchClose(c.html, lm.index, lm[1])
-        const listItems = parseList(c.html, lm.index, lEnd)
+      while ((lm = re.exec(raw))) {
+        const lEnd = matchClose(raw, lm.index, lm[1])
+        const listItems = parseList(raw, lm.index, lEnd)
         if (pendingLead) {
           pendingLead.children.push(...listItems)
           items.push(pendingLead)
@@ -195,7 +222,21 @@ function parseSection(html) {
           items.push(...listItems)
         }
         re.lastIndex = lEnd
-        last = lEnd
+      }
+      // <dl>：「修复」节（没有 ul，直接是 dt/dd 定义列表）
+      const dlRe = /<dl\b[^>]*>/gi
+      let dm
+      while ((dm = dlRe.exec(raw))) {
+        const dEnd = matchClose(raw, dm.index, 'dl')
+        const dlItems = parseDl(raw.slice(dm.index, dEnd))
+        if (pendingLead) {
+          pendingLead.children.push(...dlItems)
+          items.push(pendingLead)
+          pendingLead = null
+        } else {
+          items.push(...dlItems)
+        }
+        dlRe.lastIndex = dEnd
       }
     }
   }
