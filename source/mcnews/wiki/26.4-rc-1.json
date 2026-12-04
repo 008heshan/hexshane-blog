@@ -1,0 +1,52 @@
+{
+ "version": "26.4-rc-1",
+ "title": "Java版26.4-rc-1",
+ "revid": 1548584,
+ "fetchedAt": "2026-12-04",
+ "license": "CC BY-NC-SA 4.0 · 中文 Minecraft Wiki",
+ "licenseUrl": "https://zh.minecraft.wiki/w/Minecraft_Wiki:著作权",
+ "page": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4-rc-1",
+ "intro": "26.4-rc-1 是 Java版26.4 的首个发布候选版本，发布于2026年12月3日，修复了一些漏洞。",
+ "fixOnly": false,
+ "sections": [
+  {
+   "title": "更改",
+   "items": [
+    {
+     "text": "常规",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "数据包",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "将数据包版本号更改为 129.0 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "发射行为定义格式",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "shoot_projectile 的 uncertainty 和 power 浮点数字段现在只接受介于 0 和 128 的值。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
