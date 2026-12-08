@@ -1,0 +1,32 @@
+{
+ "version": "26.4-rc-2",
+ "title": "Java版26.4-rc-2",
+ "revid": 1552508,
+ "fetchedAt": "2026-12-08",
+ "license": "CC BY-NC-SA 4.0 · 中文 Minecraft Wiki",
+ "licenseUrl": "https://zh.minecraft.wiki/w/Minecraft_Wiki:著作权",
+ "page": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4-rc-2",
+ "intro": "26.4-rc-2 是 Java版26.4 的第2个发布候选版本，发布于2026年12月7日，修复了一个漏洞。",
+ "fixOnly": true,
+ "sections": [
+  {
+   "title": "修复",
+   "items": [
+    {
+     "text": "修复了1个漏洞",
+     "lead": true,
+     "sub": [],
+     "children": []
+    },
+    {
+     "text": "26.4开发版本的漏洞",
+     "lead": true,
+     "sub": [
+      "MC-313023 — 玩家可以在开始破坏任意方块前，通过短暂释放鼠标左键的方式来比预期更快地破坏方块。"
+     ],
+     "children": []
+    }
+   ]
+  }
+ ]
+}
