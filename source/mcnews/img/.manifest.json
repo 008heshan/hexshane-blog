@@ -75,5 +75,12 @@
   "title": "26.4-rc-2 540x540.jpg",
   "bytes": 47542,
   "fetchedAt": "2026-12-08"
+ },
+ "26.4": {
+  "url": "https://launchercontent.mojang.com/v2/images/header540x540.jpg",
+  "file": "img/26.4.jpg",
+  "title": "header 540x540.jpg",
+  "bytes": 48253,
+  "fetchedAt": "2026-12-09"
  }
 }

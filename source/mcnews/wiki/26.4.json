@@ -1,0 +1,2136 @@
+{
+ "version": "26.4",
+ "title": "Java版26.4",
+ "revid": 1553244,
+ "fetchedAt": "2026-12-09",
+ "license": "CC BY-NC-SA 4.0 · 中文 Minecraft Wiki",
+ "licenseUrl": "https://zh.minecraft.wiki/w/Minecraft_Wiki:著作权",
+ "page": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4",
+ "intro": "26.4 是 至深寒意 的正式版，也是 Java版 的一次 小更新 ，发布于2026年12月8日。此次更新加入了 冰封洞穴 生物群系，加入了新方块 冰晶 、 冰锥 、 脆冰 、 浮冰砖 及其系列方块、 雪砖 及其系列方块、 方解石 的系列方块、新物品 冰球 和 冰冻药水 、新 僵尸 变种 冻尸 、新状态效果 冰冻 等内容，并修复了一些漏洞。",
+ "fixOnly": false,
+ "sections": [
+  {
+   "title": "新内容",
+   "items": [
+    {
+     "text": "方块",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "冰晶",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "类似 紫水晶簇 的方块。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "可以放置在 方块支撑形状 完整的固体方块表面。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "没有方块支撑时会被破坏。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "会发出亮度等级为4的光。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "冰锥",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "类似 滴水石锥 的方块，有钟乳石和石笋形态。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "会在冰封洞穴的天花板上自然生成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "亮度高于4或正下方2格内有 岩浆块 时，其钟乳石形态会脱落变成 下落的方块 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "下落时能造成伤害，类似于滴水石锥。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "末梢会飘落冰霜粒子。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "脆冰",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "会在 冰封洞穴 自然生成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "与 蓝冰 水平相邻的水源和水流会转化成脆冰。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "被生物踩踏时会产生裂纹，直至最终被破坏。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "冻尸 和 流浪者 能够在其上行走而不破坏它。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "被带有 精准采集 魔咒的 镐 破坏后会掉落自身。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "浮冰砖",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "浮冰 的砖变种。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "可以使用4个浮冰合成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "有 楼梯 、 台阶 和 墙 变种，可以通过合成或切石获得。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "硫方怪 吸收时使用“快速滑行”硫方怪原型。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "不同于浮冰，浮冰砖系列方块对实体的阻力与普通方块相同，实体在其上方不会滑动。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "雕纹浮冰",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "浮冰的雕纹变种。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "可以使用2个 浮冰砖台阶 合成，也可以通过切石获得。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "硫方怪吸收时使用“快速滑行”硫方怪原型。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "雪砖",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "雪块 的砖变种。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "可以使用4个雪块合成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "有 台阶 、 楼梯 和 墙 变种，且无法通过切石获得。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "硫方怪吸收时使用“快速滑行”硫方怪原型。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "只在用锹挖掘破坏时掉落自身。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "方解石 的变种",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "包括楼梯、台阶、墙、磨制、磨制砖、柱。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "雕纹灵魂页岩",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "可在 远古城市 的 箱子 中找到。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "其上有Dungeons II中 吟唱者 的图案。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "物品",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "冰球",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "由冻尸掉落。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "可投掷出对应弹射物。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "会对击中的实体造成击退，造成的伤害取决于弹射物速度。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        },
+        {
+         "text": "可用于酿造冰冻药水。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "冰冻药水",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "用 粗制的药水 和冰球酿造。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "可制作对应的 喷溅药水 、 滞留药水 和 药箭 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "给予 冰冻 药水效果。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "刷怪蛋",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了冻尸刷怪蛋。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "音乐唱片",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了 音乐唱片Flurry 。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "可以在 雪屋 地下室的箱子中找到。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "生物",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "冻尸",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "自然生成于冰封洞穴和积雪生物群系的 僵尸 变种。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "近战攻击时会对目标造成冰冻状态效果。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "生成时可能手持冰球并会向目标投掷。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "世界生成",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "冰封洞穴",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "新的 洞穴类生物群系 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "在主世界较冷生物群系的地下生成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "会生成较多 浮冰 和 方解石 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "冰锥会在天花板上自然生成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "地上会生成少量 雪 和冰晶。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "发光地衣 不会在此生成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "冻尸和流浪者会在此生成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "冰裂隙",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "新的 地物 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "自然生成于冰封洞穴。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "包含脆冰表层和水池。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "游戏内容",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "状态效果",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了 冰冻 效果。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "亡灵生物 、 北极熊 和 雪傀儡 不能获得冰冻效果。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "进度",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了1个新进度：",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "还掷其身",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "用 冰球 杀死 冻尸 获得。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "硫方怪原型",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了新的特殊原型：",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "低温：与快速滑行原型的属性相同，但会在移动时将下方的 水 替换为 霜冰 ，与 冰霜行者 类似。",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "只在水上方有空气时才会生成霜冰。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            },
+            {
+             "text": "吸收 蓝冰 时使用。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "命令格式",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "/ environmentattribute",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "查询服务端 环境属性 的值。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "是 调试工具 的一部分。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "语法：",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "/environmentattribute <attribute> get [<pos>]",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "参数类型",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了 minecraft:pattern 参数类型。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "用于进行 正则表达式 匹配的参数。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "加入此参数类型是为了给服务端模组和插件加入的命令提供更好的支持。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "常规",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "注册表",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了 minecraft:block_sound_set 注册表。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "选项",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了“其他玩家”屏幕以替代 社交屏幕 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "调试屏幕",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "重新制作了调试屏幕，将各要素分类。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "加入了 lightmap_texture 调试屏幕文本，用来配置光照贴图纹理图表的显示。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "显示在“Light”组别内。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "显示状态会被持久化到 调试选项文件 中。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "现在，使用 调试修饰键 + 4 改为在此处显示光照贴图纹理图表。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "该图表不再与FPS图表和网络图表互斥。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        },
+        {
+         "text": "加入了 chunk_section_status 调试屏幕文本，显示周围区块的渲染情况。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "渲染距离较高时，此选项对性能会有影响。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        },
+        {
+         "text": "将区块加载相关的内容从 visualize_chunks_on_server 调试屏幕文本中拆分到了 chunk_load_status 中。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "语言",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了爪哇语和查瓦卡诺语。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "噪声",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了 minecraft:ice_cave_gradient 噪声。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "方块音效集",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "新的注册表项，用于定义不同类别的方块所产生的声音。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "格式：",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "JSON文件根节点",
+       "lead": false,
+       "sub": [],
+       "children": [
+        {
+         "text": "volume ：（0.00001≤值≤10）所有声音播放时的相对音量。默认为1.0。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "pitch ：（0.00001≤值≤10）所有声音播放时的相对音高。默认为1.0。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "break_sound ：破坏方块时要使用的 声音事件 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "step_sound ：实体在方块上行走时要使用的声音事件。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "place_sound ：放置方块时要使用的声音事件。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "hit_sound ： 挖掘 方块时要使用的声音事件。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "fall_sound ：实体摔落到方块上时要使用的声音事件。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "JSON文件根节点 volume ：（0.00001≤值≤10）所有声音播放时的相对音量。默认为1.0。 pitch ：（0.00001≤值≤10）所有声音播放时的相对音高。默认为1.0。 break_sound ：破坏方块时要使用的 声音事件 。 step_sound ：实体在方块上行走时要使用的声音事件。 place_sound ：放置方块时要使用的声音事件。 hit_sound ： 挖掘 方块时要使用的声音事件。 fall_sound ：实体摔落到方块上时要使用的声音事件。",
+       "lead": false,
+       "sub": [],
+       "children": []
+      },
+      {
+       "text": "标签",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了以下方块标签：",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "#ice_cave_ore_replaceables",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "冰封洞穴中，矿石团簇生成时可以替换的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#melts_icicle_above",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "会使得正上方的冰锥融化的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#large_icicle_replaceable",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "大型冰锥生成时可以替换的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#pathfinding/avoid_in_air",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "生物飞行 寻路 时会尝试避开的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#pathfinding/damage_cautious",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "寻路时被视为会对走过的实体造成伤害但不足以因此让实体完全避开的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#pathfinding/damaging",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "寻路时被视为会对走过的实体造成伤害的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#pathfinding/drop_down",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "寻路时被视为向下掉落时可以穿过的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#pathfinding/leaves",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "寻路时被视为 树叶 的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#pathfinding/open",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "寻路时被视为完全开放进而可以穿过的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#pathfinding/powder_snow",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "寻路时被视为 细雪 的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#pathfinding/rails",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "寻路时被视为 铁轨 的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#pathfinding/sticky",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "寻路时被视为有黏性、会导致移动速度降低和无法跳跃的方块。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "text": "加入了以下物品标签：",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "#frostbite_preferred_weapons",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "冻尸会偏好捡起带有此标签物品。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#knocks_back_players_even_with_zero_damage",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "标签内的物品即使对玩家造成的伤害为0，仍然会产生击退。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "#sheep_wool_dyes",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "可以用来给 绵羊 的羊毛染色的物品。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            },
+            {
+             "text": "颜色将从 minecraft:dye 组件中获取。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "text": "加入了以下生物群系标签：",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "#spawns_strays_without_powder_snow",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "无需在生物群系表面生成细雪即可生成 流浪者 的生物群系。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "text": "加入了以下方块音效集标签：",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "#sounds_wooden",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "会使马匹在方块上行走时发出疾驰声的方块音效集。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "text": "加入了 #generated_in_below_zero_retrogen 生物群系标签，包含可在 洞穴与山崖 前的世界升级时在旧区块Y=0以下生成的生物群系。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "包含 #is_cave 。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        },
+        {
+         "text": "加入了 #is_cave 生物群系标签，包含所有 洞穴类生物群系 。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "包含溶洞、繁茂洞穴、深暗之域和硫黄洞穴。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "粒子",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了 minecraft:freezing 粒子类型。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "被冰冻影响的实体会发出此粒子。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "为简单粒子。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "服务端配置文件格式",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "加入了服务器属性 allowed-connection-ids 。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "用于限制连接到服务器所需要使用的ID。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "为逗号分隔的值列表，默认为空。如果非空，服务器会检查 minecraft:intention 数据包中的 _id 值，如果值不在列表内，则拒绝连接。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "该检查会同时作用于服务端列表查询和登录数据包，因此 _id 字段不匹配的用户既不能看到服务器状态，也不能登录。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        },
+        {
+         "text": "加入了服务器属性 status-contact-details 。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "用于提供联系服务器所有者的方式。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "默认为空。如果非空，服务器会将此属性的值附加到 minecraft:status_response 数据包的JSON负载中的 contact 字段下。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "该字段没有额外的格式限制，但是其设计意图是提供人类可读的信息。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        },
+        {
+         "text": "加入了服务器属性 enable-legacy-status 。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "用于控制是否要启用 1.7 之前的服务器状态与ping处理协议。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "为布尔值，默认为 true 。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "仍需 enable-status 设为 true 方能起效。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "更改",
+   "items": [
+    {
+     "text": "方块",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "红色蘑菇 和 棕色蘑菇",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在能在任意亮度等级下放置，以匹配 基岩版 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "唱片机",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "更改了纹理。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "现在在唱片机正上方放置装有 音乐唱片 的单 箱子 、 陷阱箱 或 铜箱子 ，唱片机会按顺序循环播放箱子中的音乐唱片。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "音乐唱片按箱子内槽位顺序播放，会跳过空槽位和其他非音乐唱片物品，并最终循环回到起点。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "当一张音乐唱片播放完成时，唱片机会将其与箱子里的下一张音乐唱片交换。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "如果箱子里没有音乐唱片，唱片机里的音乐唱片将会循环播放而非停止。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "手动弹出当前播放的音乐唱片会播放下一个可用的音乐唱片。这时的音乐唱片会以物品实体的形式出现而非返回箱子。由于音乐唱片的物品实体会从正上方弹出，所以它会卡在正上方的箱子里，无法被玩家看见。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "蜂蜜块",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在 方块支撑形状 是完整方块。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "冰",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在当其与霜冰放在一起时，不再显示内部方块面。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "现在有了独特的音效。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "为冰加入了环境音效。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "当冰在水平方向上（东、西、南、北）被至少8个冰包围，且上方有一个空气以及下方是水时，它有一定概率发出音效。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "霜冰",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在在状态变化时会产生振动事件。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "现在当其与冰放在一起时，不再显示内部方块面。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "现在有了独特的音效。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "蓝冰 和 浮冰",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在有了独特的音效。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "火 和 灵魂火",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在火和灵魂火会在破坏或失去支撑时使用熄灭音效。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "物品",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "沙漠神殿地图",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "略微更改了纹理。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "胡萝卜钓竿 和 诡异菌钓竿",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在使用胡萝卜钓竿和诡异菌钓竿分别骑乘 猪 和 炽足兽 并使用加速功能时，加速时间为7-35秒。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "生物",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "生物",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "在某些情况下，摔落到 熔岩 中的生物可能会受到比以前更少的摔落伤害。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "僵尸",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在在 细雪 内会转化为冻尸，不再会受到细雪的伤害。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "穿戴任意皮革盔甲时，不会转化为冻尸。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "尸壳 与 溺尸",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在在细雪内会转化为僵尸，不再会受到细雪的伤害。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "骷髅",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在穿戴任意皮革盔甲时，不再会在细雪内转化为流浪者。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "流浪者",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在会在 冰冻深海 、 冻洋 、 冰封山峰 、 冻河 、 尖峭山峰 、 积雪山坡 生物群系生成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "鹦鹉",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在能模仿冻尸的声音。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "非生物实体",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "盔甲架",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "修正了小型盔甲架的模型。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "弹射物",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在在 冒险模式 世界中，生物可以用弹射物破坏 饰纹陶罐 、 紫颂花 、 滴水石锥 和 硫黄尖锥 ，除非“ 允许破坏性生物行为 ”（ mob_griefing ）设为false。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "世界生成",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "硫黄洞穴",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在， 洞穴与山崖 之前的世界升级时，硫黄洞穴可以在旧区块下方生成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "废弃矿井",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在会生成于冰封洞穴中。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "村庄",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在雪原村庄的牧羊人小屋结构（ snowy_shepherds_house_1 ）会正常生成。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "游戏内容",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "天空",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在主世界天空盒下半部分也会对太阳、月亮和星星等天体应用遮罩。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "进度",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "将进度“坏了”的英文名称由“Uh Oh”更改为“Uh-Oh”。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "将进度“金光闪闪”（Oh Shiny）重命名为“金光闪闪！”（Oooh, Shiny!）。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "“冒险”根进度的图标由 空地图 更改为 藏宝图 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "“ 狂乱的鸡尾酒 ”现在还需要 冰冻 状态效果。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "“ 为什么会变成这样呢？ ”现在还需要冰冻状态效果。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "“ 探索的时光 ”现在还需要到访 冰封洞穴 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "冰冻",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在着火的生物免疫冰冻。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "创造模式物品栏",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在“搜索物品”标签页图标的指南针不再运作。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "命令格式",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "/ fillbiome",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在对生物群系的更改可以精确到方块。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "常规",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "全景图",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "更新了主菜单全景图以匹配 至深寒意 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "菜单屏幕",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "列表项鼠标指针悬停效果现在还会绘制非高亮的被选中贴图。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "选项",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在将“图形API”选项设为“默认”与设为“优先使用Vulkan”行为相同。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        },
+        {
+         "text": "游戏不再会在检测到启动期崩溃时自动修改“图形API”选项的值。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "辅助功能",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在键盘导航可用于切换创造模式物品栏的创造标签页和开关配方书。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "NBT格式",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在浮点数类型的字段向整数类型转换时总是向下取整。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "多噪声参数列表",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在如果不同的生物群系有相同的偏移值，则其参数列表中的噪声参数不能全部重叠。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "地物定义格式",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "修改了 minecraft:straight_trunk_placer 树干放置器类型。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "加入了 trunk_width 可选字段。",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "指定树干的宽度。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            },
+            {
+             "text": "为整数提供器，默认为1。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "已放置的地物",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在游戏会验证生物群系中所包含的已放置的地物在XZ平面内的可能位置。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "地物放置只能发生在3×3区块的范围内，超出此范围则无效。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "注：由于地物本身的大小未纳入考虑，地物的一部分仍然可能超出此范围。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        },
+        {
+         "text": "修改了 minecraft:cuboid 放置修饰器类型。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "xz_size 和​ y_size 字段现在会忠实反映长方体本身的尺寸，不再会隐式地增大1。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        },
+        {
+         "text": "修改了 minecraft:fixed_placement 放置修饰器类型。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "positions 字段现在必须是非空的。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "噪声设置",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "移除了 default_block 字段。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "现在的行为和之前把该字段设为 minecraft:air 的行为相同。如果要修改，应使用 材料规则 。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "材料条件",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "修改了 minecraft:steep 材料条件类型。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "不再使用顺序依赖的方式考虑 风蚀恶地 的陶瓦岩柱带来的高度修改。",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "游戏现在会在完全计算完陶瓦岩柱后再计算噪声设置指定的材料规则。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "着色器 与后处理管线",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在，顺序无关透明算法使用基于深度分箱的累积代替基于小波的数学运算，以简化算法。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "至少在一部分设备上略微提升了性能，并在总体上而言减少了浮点数精度问题。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "移除了 OIT_WAVELET_RANK 和​ OIT_COEFF_COUNT 定义项。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "加入了 OIT_NUMBER_OF_DEPTH_BINS 定义项以取代 OIT_COEFF_COUNT 。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          },
+          {
+           "text": "将 OIT_COEFF_ATTACHMENT_COUNT 定义项重命名为 OIT_TRANSMITTANCE_TARGET_COUNT 。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "网络协议",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "修改了 minecraft:custom_payload 数据包。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "加入了 minecraft:mod_list 自定义数据包载荷。",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "客户端将用此载荷向服务端报告客户端 Mod 的列表，以简化调试。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            },
+            {
+             "text": "原版客户端会在 配置阶段 开始时发送一个空包，这是因为原版客户端并不知道有哪些模组。仍需第三方模组加载器负责发送模组列表。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "text": "修改了 minecraft:intention 数据包。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "hostName 字段现在可以存储所要连接到服务器的域名之外的额外参数。",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "新格式类似于 URI查询 的格式，现在域名之后可以可选地跟随一个 ? 及使用 & 分隔的、 key=value 格式的键值对。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            },
+            {
+             "text": "空值可连带 = 一同被省略。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            },
+            {
+             "text": "键和值会被 URL编码 以转义。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            },
+            {
+             "text": "以 _ 开头的键名为保留给原版使用的。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            },
+            {
+             "text": "示例： example.com?key1=value2&key2 。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            },
+            {
+             "text": "用户可以在任何“服务器地址”的输入框中以这种方式输入属性。",
+             "lead": false,
+             "sub": [],
+             "children": [
+              {
+               "text": "特别地， <id>@<host> 的格式会被转写为 <host>?_id=<id> 。",
+               "lead": false,
+               "sub": [],
+               "children": []
+              }
+             ]
+            },
+            {
+             "text": "若服务器使用SRV类型的DNS记录， hostName 字段会同时包含解析前后的域名。",
+             "lead": false,
+             "sub": [],
+             "children": [
+              {
+               "text": "若解析后的域名与原域名不同，会优先以解析后的域名作为要连接到的服务器的域名，而原域名会作为 _o 属性添加。解析后的端口会覆写原 port 字段的值。",
+               "lead": false,
+               "sub": [],
+               "children": []
+              },
+              {
+               "text": "示例： <redirected domain>?_o=<original domain>:<original port> 。",
+               "lead": false,
+               "sub": [],
+               "children": []
+              }
+             ]
+            },
+            {
+             "text": "字段的大小扩充到了1024字节。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "text": "注：该数据包不会被加密，不应用于安全用途。",
+           "lead": false,
+           "sub": [],
+           "children": []
+          }
+         ]
+        },
+        {
+         "text": "修改了 minecraft:transfer 数据包。",
+         "lead": false,
+         "sub": [],
+         "children": [
+          {
+           "text": "加入了 properties 字段。",
+           "lead": false,
+           "sub": [],
+           "children": [
+            {
+             "text": "为字符串到字符串的映射，用于存储需要添加到要发送到目标服务器的 minecraft:intention 数据包中的 hostName 字段末尾的属性。",
+             "lead": false,
+             "sub": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "text": "数据包",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "将数据包版本号更改为 129.0 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "资源包",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "将资源包版本号更改为 104.0 。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
