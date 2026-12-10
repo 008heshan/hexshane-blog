@@ -1,0 +1,52 @@
+{
+ "version": "26.4.1-rc-1",
+ "title": "Java版26.4.1-rc-1",
+ "revid": 1554382,
+ "fetchedAt": "2026-12-10",
+ "license": "CC BY-NC-SA 4.0 · 中文 Minecraft Wiki",
+ "licenseUrl": "https://zh.minecraft.wiki/w/Minecraft_Wiki:著作权",
+ "page": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4.1-rc-1",
+ "intro": "26.4.1-rc-1 是 Java版26.4.1 的首个发布候选版本，发布于2026年12月10日。",
+ "fixOnly": false,
+ "sections": [
+  {
+   "title": "更改",
+   "items": [
+    {
+     "text": "常规",
+     "lead": true,
+     "group": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "Realms",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "现在可以把大小超过5GB的存档上传到Realms中。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      },
+      {
+       "text": "客户端核心文件",
+       "lead": true,
+       "sub": [],
+       "children": [
+        {
+         "text": "移除了启动参数 --renderDebugLabels ，现在游戏总是尝试为渲染对象添加调试标签。",
+         "lead": false,
+         "sub": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

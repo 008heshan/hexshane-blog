@@ -1,6 +1,6 @@
 {
- "baked": "2026-12-09",
- "bakedAt": "2026-12-09T00:46:11.356Z",
+ "baked": "2026-12-10",
+ "bakedAt": "2026-12-10T19:36:32.200Z",
  "mojangOk": true,
  "source": "https://launchercontent.mojang.com/v2/javaPatchNotes.json",
  "wikiSource": "https://zh.minecraft.wiki/api.php",
@@ -32,30 +32,30 @@
   }
  },
  "snapshot": {
-  "version": "26.4-rc-2",
+  "version": "26.4.1-rc-1",
   "type": "snapshot",
   "stage": "rc",
-  "date": "2026-12-07T15:21:27.000Z",
-  "title": "Minecraft 26.4 Release Candidate 2",
-  "shortText": "Today we're shipping the second release candidate for 26.4, the Deep Freeze game drop! If no critical issues are found, this will be the version we ship for the full release on December 8.\r\n\r\nHappy mining!",
-  "contentPath": "javaPatchNotes/26-4-release-candidate-2.json",
+  "date": "2026-12-10T10:08:56.000Z",
+  "title": "Minecraft 26.4.1 Release Candidate 1",
+  "shortText": "Today we're shipping a release candidate for 26.4.1! We're addressing issues found after the release of Deep Freeze. If no further critical issues are found, this will be the version we ship for the full hotfix release.\r\n\r\nHappy mining!",
+  "contentPath": "javaPatchNotes/26-4-1-release-candidate-1.json",
   "image": {
-   "file": "img/26.4-rc-2.jpg",
-   "url": "https://launchercontent.mojang.com/v2/images/26.4rc2540x540.jpg",
-   "title": "26.4-rc-2 540x540.jpg",
-   "bytes": 47542
+   "file": "img/26.4.1-rc-1.jpg",
+   "url": "https://launchercontent.mojang.com/v2/images/26.4.1rc1540x540.jpg",
+   "title": "26.4.1-rc-1 540x540.jpg",
+   "bytes": 50188
   },
   "wiki": {
    "has": true,
-   "file": "wiki/26.4-rc-2.json",
-   "revid": 1552508,
-   "fetchedAt": "2026-12-08",
-   "fixOnly": true,
-   "introLead": "26.4-rc-2 是 Java版26.4 的第2个发布候选版本，发布于2026年12月7日，修复了一个漏洞。"
+   "file": "wiki/26.4.1-rc-1.json",
+   "revid": 1554382,
+   "fetchedAt": "2026-12-10",
+   "fixOnly": false,
+   "introLead": "26.4.1-rc-1 是 Java版26.4.1 的首个发布候选版本，发布于2026年12月10日。"
   },
   "links": {
-   "en": "https://minecraft.wiki/w/Java_Edition_26.4-rc-2",
-   "zh": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4-rc-2"
+   "en": "https://minecraft.wiki/w/Java_Edition_26.4.1-rc-1",
+   "zh": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4.1-rc-1"
   }
  }
 }
