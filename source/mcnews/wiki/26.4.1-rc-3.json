@@ -1,0 +1,31 @@
+{
+ "version": "26.4.1-rc-3",
+ "title": "Java版26.4.1-rc-3",
+ "revid": 1556419,
+ "fetchedAt": "2026-12-16",
+ "license": "CC BY-NC-SA 4.0 · 中文 Minecraft Wiki",
+ "licenseUrl": "https://zh.minecraft.wiki/w/Minecraft_Wiki:著作权",
+ "page": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4.1-rc-3",
+ "intro": "26.4.1-rc-3 是 Java版26.4.1 的第3个发布候选版本，发布于2026年12月15日，修复了一个漏洞。",
+ "fixOnly": true,
+ "sections": [
+  {
+   "title": "修复",
+   "items": [
+    {
+     "text": "26.4前正式版的漏洞",
+     "lead": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "MC-313903 — 使用足够高的FOV时，穿着附魔灵魂疾行的靴子在与墙相邻的灵魂土上疾跑会显示窒息遮罩。",
+       "lead": false,
+       "sub": [],
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
