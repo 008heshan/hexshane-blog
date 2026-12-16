@@ -1,0 +1,31 @@
+{
+ "version": "26.4.1-rc-4",
+ "title": "Java版26.4.1-rc-4",
+ "revid": 1556964,
+ "fetchedAt": "2026-12-16",
+ "license": "CC BY-NC-SA 4.0 · 中文 Minecraft Wiki",
+ "licenseUrl": "https://zh.minecraft.wiki/w/Minecraft_Wiki:著作权",
+ "page": "https://zh.minecraft.wiki/w/Java%E7%89%8826.4.1-rc-4",
+ "intro": "26.4.1-rc-4 是 Java版26.4.1 的第4个发布候选版本，发布于2026年12月16日，修复了一个漏洞。",
+ "fixOnly": true,
+ "sections": [
+  {
+   "title": "修复",
+   "items": [
+    {
+     "text": "其他漏洞",
+     "lead": true,
+     "sub": [],
+     "children": [
+      {
+       "text": "修复了重置Realms世界无法正常运作的问题。",
+       "lead": false,
+       "sub": [],
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
